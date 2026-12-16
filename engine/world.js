@@ -511,6 +511,6 @@ function createWorld() {
     return true;
   }
   return { init, enter, apply: (w, a, pc) => { try { const r = apply(w, a, pc); return { ok: true, ...r }; } catch (e) { if (e instanceof Rejected) return { ok: false, error: e.message, rows: e.rows }; throw e; } },
-    checks, validate, reach, segment, used, capacity, vmAlloc, svcHost, rosterHost, TESTS, ATTACKS, ITEMS, ITEM_ID, SVC, PROTO, ZONES, RT, ISP_DNS, WEB_LATEST, COLS, ROWS, AUDIT };
+    checks, validate, reach, segment, routerIfFor, used, capacity, vmAlloc, svcHost, rosterHost, TESTS, ATTACKS, ITEMS, ITEM_ID, SVC, PROTO, ZONES, RT, ISP_DNS, WEB_LATEST, COLS, ROWS, AUDIT };
 }
 if (typeof module !== 'undefined') module.exports = { createWorld };
