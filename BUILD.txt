@@ -1,1 +1,1 @@
-built from Mt-take/system_builder feat/guide-bubble 52a64e5 (2026-12-16)
+built from Mt-take/system_builder feat/guide-bubble 5cc1ce6 (2026-12-16)
