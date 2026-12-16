@@ -1,1 +1,1 @@
-built from Mt-take/system_builder feat/campaign-04-15 @ d04596c
+built from Mt-take/system_builder feat/guide-bubble 740c55d (2026-12-16)

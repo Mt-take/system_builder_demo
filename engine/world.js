@@ -308,7 +308,9 @@ function createWorld() {
 
   /* ---------- 状態 ---------- */
   function init(pcState) {
-    const roster = (pcState.files.find(f => f.id === pcState.proof?.fileId) || pcState.files[0])?.content || '';
+    // 店主がPC-01でつけている顧客名簿（架空）。旧ステージ03で来店行を保存したセーブは、その行を使う
+    const saved = pcState.files.map(f => f.content || '').join('\n').split('\n').map(x => x.trim()).filter(x => x.startsWith('来店：'));
+    const roster = (saved.length ? saved : ['来店：佐藤さん（はじめて）', '来店：鈴木さん（2回目）', '来店：高橋さん（予約あり）']).join('\n');
     const w = {
       v: 1, stage: 4, rev: 0,
       devices: {
