@@ -161,7 +161,8 @@ function createWorld() {
       if (!validIp(D.ip)) return out('failed', D.id, `${D.name} にIPアドレスが設定されていません。`, 'N02_no_address');
       const ifD = routerIfFor(w, D.id);
       if (!ifD || ifD === 'wan') return out('failed', 'rt', `ルーターから ${D.name} までケーブルの道がありません。`, 'N04_no_path');
-      if (D.gw !== RT[ifD]) return out('failed', D.id, `${D.name} のデフォルトゲートウェイが設定されていないので、社外へ返事を返せません。`, 'N04_gateway');
+      if (subnet(D.ip) !== subnet(RT[ifD])) return out('failed', D.id, `${D.name} のアドレス（${D.ip}）が、つながっているネットワーク（${subnet(RT[ifD])}.x）と合っていないので、ルーターから届きません。`, 'N02_subnet');
+      if (D.gw !== RT[ifD]) return out('failed', D.id, `${D.name} のデフォルトゲートウェイが ${RT[ifD]}（ルーター）になっていないので、社外へ返事を返せません。`, 'N04_gateway');
       const f = firewall(w, 'internet', zoneOfDevice(w, D), proto); if (f) return out('blocked', 'rt', f, 'N05_filter_denied', 'filter');
     }
     // 宛先の待ち受け
